@@ -75,8 +75,9 @@ menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closes
 
 // ---------- version and release notes ----------
 // Every change that ships raises VER and adds its note at the top of NOTES. tools/check.cjs fails when they disagree.
-const VER = '1.0.1';
+const VER = '1.1.0';
 const NOTES = [
+  ['1.1.0', '2026-12-29', ['Every film now opens with a title of its own: its own typeface and its own way of arriving. Zodiac is decoded from signs, Gone Girl loses its letters, Cliff Booth switches on as a neon sign.', 'The privacy notice names the twelve new typefaces.']],
   ['1.0.1', '2026-12-28', ['The Girl with the Dragon Tattoo: one caption corrected. The girl who vanished is the old man\'s great-niece.']],
   ['1.0.0', '2026-12-28', ['First version: thirteen films, each with its own scroll scene and its own sound.', 'A life in dates, the music videos, the television, the people he keeps working with, the filmography and what comes next.']],
 ];
@@ -129,9 +130,80 @@ hooks.forEach((h) => {
 window.LIFE = { hooks, VER, NOTES }; // for the scripts in tools/
 
 // An opener title is sized so that the whole title fits on one line.
-$$('.op-title').forEach((t) => t.style.setProperty('--ch', Math.max(6, t.textContent.trim().length)));
+$$('.op-title').forEach((t) => t.style.setProperty('--ch', t.dataset.ch || Math.max(6, t.textContent.trim().length)));
+
+// ---------- the film titles ----------
+// Every film opens with a title of its own: its own typeface (styles.css, .t-<name>) and its own way of arriving.
+// The words stay in the page as plain text and in aria-label. When motion is on, the function named in data-title
+// rebuilds the inside of the heading and gives its parts their scroll tracks; without motion the heading is just
+// the words in the film's typeface. A title has arrived by about half way through its pinned opener, and leaves
+// after .84.
+const OUT = 'o 1 0 .84 .97';
+// Letters become separate parts (.tc), but each word is first put in a box of its own (.wd), so that on a narrow
+// screen a title can only break between words, never inside one.
+const chars = (el, specAt) => {
+  const walk = (node) => [...node.childNodes].forEach((n) => {
+    if (n.nodeType === 1) return walk(n);
+    if (n.nodeType !== 3 || !n.textContent.trim()) return;
+    n.replaceWith(...n.textContent.split(/(\s+)/).map((t) => { if (!t.trim()) return document.createTextNode(t); const w = document.createElement('span'); w.className = 'wd'; w.textContent = t; return w; }));
+  });
+  walk(el);
+  splitText(el, 'char', specAt, 'tc');
+};
+const SIGNS = ['<circle cx="5" cy="5" r="3.6"/><path d="M0 5h10"/>', '<path d="M1.4 8.6 5 1l3.6 7.6z"/>', '<path d="M1.8 1.8h6.4v6.4H1.8zM5 1.8v6.4"/>', '<path d="M1.4 6.4a3.6 3.6 0 0 1 7.2 0z"/>', '<path d="M1.4 1.4l7.2 7.2M8.6 1.4 1.4 8.6M1 5h8"/>', '<circle cx="5" cy="5" r="3.6"/><circle cx="5" cy="5" r="1"/>'];
+const TITLES = {
+  // Alien 3: stencilled letters cast one at a time, white-hot, then cooling.
+  fury(el) { el.dataset.fx = OUT; chars(el, (i) => { const a = .06 + i * .05; return `y 90% 0% ${a} ${a + .16} out | o 0 1 ${a} ${a + .05} | b 4 1 ${a} ${a + .4} out`; }); },
+  // Se7en: letters that turn up out of order and never sit still, as if scratched into the film by hand.
+  seven(el) { el.dataset.fx = 'o 0 1 .05 .07 | o 1 0 .86 .88'; chars(el, (i) => { const a = .08 + [2, 0, 4, 1, 3][i % 5] * .05; return `o 0 1 ${a} ${a + .004} | y ${i % 2 ? -10 : 12}% 0% ${a} ${a + .12} out`; }); },
+  // The Game: cards turned face up one by one, and turned away again at the end.
+  game(el) { el.dataset.fx = OUT; chars(el, (i) => { const a = .06 + i * .05, z = .8 + i * .014; return `ry 90deg 0deg ${a} ${a + .1} out | ry 0deg -90deg ${z} ${z + .06} in | o 0 1 ${a} ${a + .01}`; }); },
+  // Fight Club: a copy of a copy of a copy, closing up into one; later a single frame of the negative.
+  soap(el) {
+    const t = el.textContent.trim(), turn = 'r -5deg -2deg 0 .5 out';
+    el.innerHTML = `<span class="cp0" data-fx="o 0 1 0 .06 | ${turn}">${t}</span>` + [1, 2, 3, 4].map((i) => { const o = (.62 - i * .12).toFixed(2); return `<span class="cp" aria-hidden="true" style="--i:${i}" data-fx="x ${i * 28}px 0px .04 .5 lin | y ${i * 17}px 0px .04 .5 lin | o 0 ${o} 0 .05 | o ${o} 0 .4 .5 | ${turn}">${t}</span>`; }).join('') + `<span class="blink" aria-hidden="true" data-fx="o 0 1 .62 .6201 | o 1 0 .636 .6361">${t}</span>`;
+    el.dataset.fx = OUT;
+  },
+  // Panic Room: steel letters on a wall seen at an angle; a door goes up in front of them, and comes down.
+  room(el) { el.dataset.fx = 'ry 38deg 12deg 0 .6 out | clip 100%_0%_0%_0% 0%_0%_0%_0% .06 .36 out | clip 0%_0%_0%_0% 100%_0%_0%_0% .84 .9 in'; },
+  // Zodiac: six signs in blue felt pen that give way to typed letters, out of order.
+  cipher(el) {
+    const at = (i) => .16 + [3, 0, 5, 1, 4, 2][i % 6] * .06;
+    el.dataset.fx = OUT; chars(el, (i) => `o 0 1 ${at(i)} ${at(i) + .03}`);
+    $$('.tc', el).forEach((tc, i) => tc.insertAdjacentHTML('beforeend', `<svg class="sg" viewBox="0 0 10 10" aria-hidden="true" data-fx="o 0 1 ${.02 + i * .012} ${.04 + i * .012} | o 1 0 ${at(i)} ${at(i) + .03}">${SIGNS[i % 6]}</svg>`));
+  },
+  // Benjamin Button: written from its last letter to its first and seen in a mirror, then turned the right way.
+  clock(el) {
+    const big = $('.big', el), n = big.textContent.replace(/\s/g, '').length;
+    el.dataset.fx = `sx -1 1 .26 .56 io | ${OUT}`; $('small', el).dataset.fx = 'o 0 1 .5 .6';
+    chars(big, (i) => { const a = .03 + (n - 1 - i) * .014; return `o 0 1 ${a} ${a + .03} | r 30deg 0deg ${a} ${a + .14} out`; });
+  },
+  // The Social Network: typed into a search box, which lights up when the last letter is in.
+  network(el) {
+    const t = el.textContent.trim();
+    el.innerHTML = `<span class="field"><span class="txt" data-fx="clip 0%_100%_0%_0% 0%_0%_0%_0% .1 .5 tick">${t}</span><i class="caret" aria-hidden="true" data-fx="x 0% 100% .1 .5 tick"></i><i class="ring" aria-hidden="true" data-fx="o 0 1 .52 .56"></i></span>`;
+    el.dataset.fx = `o 0 1 0 .06 | ${OUT}`;
+  },
+  // The Girl with the Dragon Tattoo: drops of something cold and white that run together into letters.
+  hedeby(el) { $('.ink', el).dataset.fx = 'bl 30px 0px .04 .56 out | o 0 1 0 .16 | ls .3em .04em .04 .56 out'; el.dataset.fx = OUT; },
+  // Gone Girl: the whole title, quietly; then GIRL goes, a letter at a time.
+  amy(el) { const gone = { 4: .46, 6: .54, 5: .62, 7: .7 }; el.dataset.fx = OUT; chars(el, (i) => { const g = gone[i]; return `o 0 1 .06 .2${g ? ` | o 1 0 ${g} ${g + .05} | y 0% -40% ${g} ${g + .1} in | bl 0px 8px ${g} ${g + .08}` : ''}`; }); },
+  // Mank: a title card from 1940, opened like a camera's iris.
+  mank(el) { el.dataset.fx = `clip 50%_50%_50%_50% 0%_0%_0%_0% .03 .4 out | ${OUT}`; },
+  // The Killer: letters put down like shots, inside a sight that closes on them, over one line of pulse.
+  killer(el) {
+    el.dataset.fx = OUT; chars(el, (i) => { const a = .1 + i * .045; return `s 1.7 1 ${a} ${a + .05} out | o 0 1 ${a} ${a + .008}`; });
+    el.insertAdjacentHTML('beforeend', '<svg class="scope" viewBox="-50 -50 100 100" aria-hidden="true" data-fx="s 2 1 0 .5 out | r 50deg 0deg 0 .5 out | o 0 .8 0 .12"><circle r="40"/><circle r="1.2"/><path d="M-48 0H-12M12 0H48M0-48V-12M0 12V48"/></svg><svg class="ecg" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M0 30H230l9-24 12 46 10-38 8 16H600" data-fx="dash 100 0 .3 .74"/></svg>');
+  },
+  // Cliff Booth: a neon sign that stutters on, one tube after another.
+  booth(el) {
+    el.dataset.fx = `r -6deg -3deg 0 .6 out | ${OUT}`; $('small', el).dataset.fx = 'o 0 1 .04 .1';
+    chars($('.big', el), (i) => { const a = .12 + i * .04; return `o 0 .6 ${a} ${a + .004} | o .6 .12 ${a + .012} ${a + .016} | o .12 1 ${a + .03} ${a + .034}`; });
+  },
+};
 
 if (fx) {
+  $$('.op-title[data-title]').forEach((el) => TITLES[el.dataset.title]?.(el));
   $$('[data-roll]').forEach((el) => splitText(el, 'char', (i) => `y 110% 0% ${.12 + i * .035} ${.3 + i * .035} out`));
   $$('[data-words]').forEach((el) => {
     const [a, b] = (el.dataset.words || '.08 .3').split(' ').map(Number);

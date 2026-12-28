@@ -9,10 +9,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Big+Shoulders:wght@800&family=Big+Shoulders+Stencil:wght@700&family=Cinzel:wght@600&family=Jost:wght@500&family=Josefin+Sans:wght@200&family=Limelight&family=Monoton&family=Pacifico&family=Playfair+Display:ital,wght@1,500&family=Raleway:wght@600&display=swap&text=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz37-%20">
 <link rel="stylesheet" href="styles.css">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('fx-on');</script>
 </head>
 <body>
+
+<!-- three small distortions that the Se7en title flickers between, so that it looks scratched by hand -->
+<svg class="defs" aria-hidden="true" width="0" height="0" focusable="false"><defs>
+  <filter id="etch1" x="-10%" y="-25%" width="120%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="etch2" x="-10%" y="-25%" width="120%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="G" yChannelSelector="R"/></filter>
+  <filter id="etch3" x="-10%" y="-25%" width="120%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
 
 <button class="menu-btn" id="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Open the chapter index"><i></i><i></i><i></i></button>
 <p class="side-label mono" id="side" aria-hidden="true"></p>
@@ -132,7 +140,7 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>01</span><span>1992</span><span>114 min</span><span>Fiorina 161</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Alien 3</h2>
+      <h2 class="op-title t-fury" data-title="fury" aria-label="Alien 3">Alien<sup>3</sup></h2>
       <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A prison at the end of space, and no weapons.</p>
     </div>
@@ -168,7 +176,7 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>02</span><span>1995</span><span>127 min</span><span>A city with no name</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Se7en</h2>
+      <h2 class="op-title t-seven" data-title="seven" aria-label="Se7en">Se7en</h2>
       <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Seven days of rain.</p>
     </div>
@@ -204,7 +212,7 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>03</span><span>1997</span><span>128 min</span><span>San Francisco</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">The Game</h2>
+      <h2 class="op-title t-game" data-title="game" aria-label="The Game">The Game</h2>
       <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A present for the man who has everything.</p>
     </div>
@@ -240,7 +248,7 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>04</span><span>1999</span><span>139 min</span><span>Basements</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Fight Club</h2>
+      <h2 class="op-title t-soap" data-title="soap" aria-label="Fight Club">Fight Club</h2>
       <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">He cannot sleep.</p>
     </div>
@@ -278,7 +286,7 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>05</span><span>2002</span><span>112 min</span><span>New York, one night</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Panic Room</h2>
+      <h2 class="op-title t-room" data-title="room" aria-label="Panic Room">Panic Room</h2>
       <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">One house, one night, one steel door.</p>
     </div>
@@ -315,7 +323,7 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>06</span><span>2007</span><span>157 min</span><span>San Francisco Bay, from 1969</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Zodiac</h2>
+      <h2 class="op-title t-cipher" data-title="cipher" aria-label="Zodiac">Zodiac</h2>
       <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A newspaper story that never got its last paragraph.</p>
     </div>
@@ -354,7 +362,7 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>07</span><span>2008</span><span>166 min</span><span>New Orleans, from 1918</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">The Curious Case of Benjamin Button</h2>
+      <h2 class="op-title t-clock" data-title="clock" data-ch="15" aria-label="The Curious Case of Benjamin Button"><small>The Curious Case of</small> <span class="big">Benjamin Button</span></h2>
       <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A clock that runs the wrong way.</p>
     </div>
@@ -393,7 +401,7 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>08</span><span>2010</span><span>120 min</span><span>Harvard, 2003</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">The Social Network</h2>
+      <h2 class="op-title t-network" data-title="network" aria-label="The Social Network">The Social Network</h2>
       <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Written in a dorm room, argued over in two law offices.</p>
     </div>
@@ -432,7 +440,7 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>09</span><span>2011</span><span>158 min</span><span>Sweden</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">The Girl with the Dragon Tattoo</h2>
+      <h2 class="op-title t-hedeby" data-title="hedeby" data-ch="13" aria-label="The Girl with the Dragon Tattoo"><span class="ink"><small>The Girl with the</small> <span class="big">Dragon Tattoo</span></span></h2>
       <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A girl who vanished from an island in 1966.</p>
     </div>
@@ -471,7 +479,7 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>10</span><span>2014</span><span>149 min</span><span>Missouri</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Gone Girl</h2>
+      <h2 class="op-title t-amy" data-title="amy" aria-label="Gone Girl">Gone Girl</h2>
       <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">The morning of the fifth anniversary.</p>
     </div>
@@ -529,7 +537,7 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>11</span><span>2020</span><span>131 min</span><span>Black and white</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Mank</h2>
+      <h2 class="op-title t-mank" data-title="mank" aria-label="Mank">Mank</h2>
       <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A writer in bed, a deadline, and a publisher he used to dine with.</p>
     </div>
@@ -567,7 +575,7 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>12</span><span>2023</span><span>118 min</span><span>Six chapters</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">The Killer</h2>
+      <h2 class="op-title t-killer" data-title="killer" aria-label="The Killer">The Killer</h2>
       <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A man with a plan misses.</p>
     </div>
@@ -606,7 +614,7 @@
   <div class="scene opener" style="--len:220vh">
     <div class="stage">
       <p class="op-meta mono"><span>13</span><span>2026</span><span>143 min</span><span>Hollywood, 1977</span></p>
-      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">The Further Mis-Adventures of Cliff Booth</h2>
+      <h2 class="op-title t-booth" data-title="booth" data-ch="11" aria-label="The Further Mis-Adventures of Cliff Booth"><small>The Further Mis-Adventures of</small> <span class="big">Cliff Booth</span></h2>
       <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
       <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Hollywood, 1977.</p>
     </div>
@@ -689,7 +697,7 @@
         <p class="kicker mono">About this page</p>
         <p>An unofficial tribute made by a fan. It is not affiliated with David Fincher or with any studio or distributor of his films. No film stills, posters or music are used: every scene here is drawn by your browser in code, and the sound is made there too. It is a sister page of <a href="https://ibrahimfneich.github.io/nolan-life/">Nolan Life</a> and <a href="https://ibrahimfneich.github.io/villeneuve-life/">Villeneuve Life</a>, and all of them owe their shape to <a href="https://kubrick.life/" target="_blank" rel="noopener">kubrick.life</a>.</p>
         <p class="kicker mono end-gap">Privacy notice</p>
-        <p>This page keeps nothing on your device and counts no visits. Two companies see your address when you open it: GitHub, which hosts the page, and Google, which serves the two typefaces (Courier Prime and Newsreader, each under the SIL Open Font License).</p>
+        <p>This page keeps nothing on your device and counts no visits. Two companies see your address when you open it: GitHub, which hosts the page, and Google, which serves the typefaces: Courier Prime and Newsreader for the page, and twelve more for the film titles (Anton, Bebas Neue, Big Shoulders, Big Shoulders Stencil, Cinzel, Jost, Josefin Sans, Limelight, Monoton, Pacifico, Playfair Display and Raleway). All of them are under the SIL Open Font License.</p>
         <button class="ver-btn mono" id="ver" type="button">Version</button>
       </div>
       <div>
