@@ -160,7 +160,7 @@
         kicker: 'Hedeby island',
         beats: [
           [.01, .17, 'A train north through the snow, to an island that belongs to one family.'],
-          [.19, .37, 'Every year on his birthday the old man is sent a pressed flower in a frame, as his niece used to send them. She vanished in 1966.'],
+          [.19, .37, 'Every year on his birthday the old man is sent a pressed flower in a frame, as his great-niece used to send them. She vanished in 1966.'],
           [.39, .47, 'The day she vanished there was a parade. Somebody photographed the crowd.'],
           [.48, .59, 'From frame to frame she stops watching the parade. She has seen someone across the street.'],
           [.61, .79, 'The one who works it out is a hacker on a motorbike, who trusts nobody.'],

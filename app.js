@@ -75,8 +75,9 @@ menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closes
 
 // ---------- version and release notes ----------
 // Every change that ships raises VER and adds its note at the top of NOTES. tools/check.cjs fails when they disagree.
-const VER = '1.0.0';
+const VER = '1.0.1';
 const NOTES = [
+  ['1.0.1', '2026-12-28', ['The Girl with the Dragon Tattoo: one caption corrected. The girl who vanished is the old man\'s great-niece.']],
   ['1.0.0', '2026-12-28', ['First version: thirteen films, each with its own scroll scene and its own sound.', 'A life in dates, the music videos, the television, the people he keeps working with, the filmography and what comes next.']],
 ];
 const notes = $('#notes');
