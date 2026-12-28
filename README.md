@@ -25,7 +25,7 @@ Then open http://127.0.0.1:8113/.
 |:--|:--|
 | `index.html` | All the text: cover, life, the music videos, the thirteen chapters, television, filmography, credits |
 | `styles.css` | Layout, the type, one palette per film |
-| `app.js` | The scroll engine, the numbers worked out from the page, the menu, the timecode, the release notes |
+| `app.js` | The scroll engine, the film titles (`TITLES`), the numbers worked out from the page, the menu, the timecode, the release notes |
 | `scenes/core.js` | The scene registry, the drawing kit, and the sound engine |
 | `scenes/cover.js` | The cover: one set-up, counted from take 1 to take 99 |
 | `scenes/<name>.js` | One file per film: its scroll scene and its sound |
@@ -80,6 +80,29 @@ shot by shot. Two rules that are easy to break:
 - Whatever stands still in a shot goes through `K.still(key, draw)`, which paints it once and keeps it. That is
   what holds a frame under 8 ms.
 
+## The film titles
+
+Every film opens with a title of its own: one typeface and one way of arriving. The heading holds the plain words
+and names its builder in `data-title`; when motion is on, that function in `TITLES` (`app.js`) rebuilds the inside
+of the heading and gives the parts their scroll tracks. The look of each is in `styles.css` under `.t-<name>`.
+Without motion the heading is just the words in the film's typeface.
+
+| Film | Typeface | How it arrives |
+|:--|:--|:--|
+| Alien 3 | Big Shoulders Stencil | letters cast one at a time, white-hot, then cooling |
+| Se7en | Courier Prime | out of order, scratched, never still |
+| The Game | Cinzel | cards turned face up one by one |
+| Fight Club | Bebas Neue | four copies closing up into one; one frame of the negative |
+| Panic Room | Big Shoulders | steel letters at an angle, behind a door that goes up and comes down |
+| Zodiac | Courier Prime | six made-up signs that give way to typed letters |
+| The Curious Case of Benjamin Button | Playfair Display | written last letter first, seen in a mirror, then turned round |
+| The Social Network | Jost | typed into a search box |
+| The Girl with the Dragon Tattoo | Raleway | white drops that run together into letters |
+| Gone Girl | Josefin Sans | the whole title, then GIRL goes a letter at a time |
+| Mank | Limelight | a title card opened like an iris |
+| The Killer | Anton | letters put down like shots, inside a closing sight |
+| The Further Mis-Adventures of Cliff Booth | Monoton, Pacifico | a neon sign that stutters on |
+
 ## Checks
 
 Both need Node 18 or newer and Playwright, and neither opens a window.
@@ -103,7 +126,9 @@ The page shows its version at the foot, with a "what is new" sheet. Every change
   its year, not its scenes. The cipher in the *Zodiac* scene is made up.
 - Photographs: Wikimedia Commons, each credited at the foot of the page with its author, its source and its
   Creative Commons licence. The copies in `assets/` are resized and carry the same licences as their originals.
-- The two typefaces (Courier Prime and Newsreader; SIL Open Font License) load from Google Fonts. The page
-  stores nothing on the visitor's device and has no analytics.
+- The typefaces load from Google Fonts: Courier Prime and Newsreader for the page, and twelve for the film
+  titles (Anton, Bebas Neue, Big Shoulders, Big Shoulders Stencil, Cinzel, Jost, Josefin Sans, Limelight, Monoton,
+  Pacifico, Playfair Display, Raleway), all under the SIL Open Font License. The title faces are fetched with only
+  the letters the titles need. The page stores nothing on the visitor's device and has no analytics.
 - There is no licence file: the code and text are not offered for reuse.
 - Facts and figures come from the sources listed at the foot of the page, read in December 2026.

@@ -133,6 +133,104 @@ body::after {
 .op-meta { position: absolute; top: 22px; left: var(--gut); right: 70px; display: flex; flex-wrap: wrap; gap: 6px 18px; opacity: .75; }
 .op-title { font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 7vw, 6rem); line-height: 1.04; letter-spacing: .04em; text-transform: uppercase; text-align: center; padding-inline: var(--gut); }
 .op-hz { display: none; }
+
+/* ---------- the film titles: one typeface and one manner each ----------
+   --cw is the width of one character in em (tracking included) and --cap the tallest the title may be: together
+   with the letter count (--ch, set by app.js) they size a title so that it fills one line. --pf is its size on a
+   phone. The parts named .tc, .cp, .field, .sg, .scope and .ecg are built by TITLES in app.js when motion is on. */
+.op-title { position: relative; }
+.op-title .wd { display: inline-block; white-space: nowrap; }
+.op-title .tc, .op-title .tc > span { display: inline-block; }
+.op-title small { display: block; font-size: .3em; line-height: 1.25; letter-spacing: .02em; }
+.op-title .big { display: block; }
+.defs { position: absolute; }
+
+/* Alien 3: stencil, hot metal */
+.t-fury { --cw: .64; font-family: 'Big Shoulders Stencil', var(--display); font-weight: 700; letter-spacing: .12em; filter: drop-shadow(0 0 .1em rgb(255 120 40 / .5)); }
+html:not(.fx-on) .t-fury, .t-fury .tc > span { background: linear-gradient(#fff3c4, #f08a2c 48%, #7a2c0c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.t-fury sup { font-size: .5em; vertical-align: .78em; letter-spacing: 0; margin-left: .08em; }
+
+/* Se7en: small, scratched, never still */
+.t-seven { --cw: .78; --cap: 19svh; letter-spacing: .12em; color: #e9e6d6; animation: etch .42s steps(1) infinite; }
+.t-seven::after { content: attr(aria-label); position: absolute; left: 0; right: 0; top: 0; opacity: 0; animation: ghost 1.3s steps(1) infinite; pointer-events: none; }
+.t-seven::before { content: ''; position: absolute; inset: -35% -6%; background: repeating-linear-gradient(90deg, transparent 0 13%, rgb(233 230 214 / .55) 13% calc(13% + 1px), transparent calc(13% + 1px) 31%); opacity: 0; animation: scratch 1.7s steps(1) infinite; pointer-events: none; }
+.t-seven .tc { animation: jit .6s steps(1) infinite; }
+.t-seven .tc:nth-child(2n) { animation-delay: -.21s; }
+.t-seven .tc:nth-child(3n) { animation-delay: -.43s; }
+@keyframes etch { 0% { filter: url(#etch1); } 34% { filter: url(#etch2); } 67% { filter: url(#etch3); } }
+@keyframes jit { 0% { translate: 0 0; rotate: 0deg; } 25% { translate: .02em -.03em; rotate: -1.5deg; } 50% { translate: -.03em .02em; rotate: 1deg; } 75% { translate: .01em .03em; rotate: -.5deg; } }
+@keyframes scratch { 0%, 100% { opacity: 0; } 12% { opacity: .5; translate: 3% 0; } 16% { opacity: 0; } 55% { opacity: .35; translate: -11% 0; } 58% { opacity: 0; } 83% { opacity: .45; translate: 7% 0; } 85% { opacity: 0; } }
+@keyframes ghost { 0%, 70% { opacity: 0; } 72% { opacity: .3; translate: .06em -.05em; } 80% { opacity: .18; translate: -.05em .03em; } 88% { opacity: 0; } }
+
+/* The Game: cards on a table */
+.t-game { --cw: 1.2; --cap: 17svh; --pf: 9.4vw; font-family: 'Cinzel', Georgia, serif; font-weight: 600; letter-spacing: 0; color: #dde6ec; }
+.t-game .tc { perspective: 480px; margin: 0 .05em; }
+.t-game .tc > span { width: 1.06em; padding: .14em 0 .1em; text-align: center; color: #0b2034; background: linear-gradient(#f4f7f9, #cfd8de); border-radius: .06em; box-shadow: 0 .08em .2em rgb(0 0 0 / .55), inset 0 -.05em 0 rgb(11 32 52 / .2); backface-visibility: hidden; }
+
+/* Fight Club: a copy of a copy */
+.t-soap { --cw: .47; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; letter-spacing: .02em; color: var(--acc); }
+.t-soap .cp0 { display: inline-block; position: relative; z-index: 2; }
+.t-soap .cp { position: absolute; left: 0; top: 0; z-index: 1; white-space: nowrap; color: #f6b3cd; filter: blur(calc(var(--i) * .7px)); opacity: 0; }
+.t-soap .blink { position: absolute; left: -.14em; right: -.14em; top: .06em; bottom: .02em; z-index: 3; display: grid; place-items: center; background: var(--acc); color: #110a0d; opacity: 0; white-space: nowrap; }
+
+/* Panic Room: steel, at an angle, behind a door */
+.ch-room .opener .stage { perspective: 1100px; }
+.t-room { --cw: .57; font-family: 'Big Shoulders', var(--display); font-weight: 800; letter-spacing: .03em; background: linear-gradient(#f4f8f7 10%, #9fb1ae 46%, #46585a 54%, #d3dedc 90%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 .035em 0 #04080a) drop-shadow(0 0 .35em rgb(111 192 168 / .3)); }
+.fx-on .ch-room .opener .stage::after { content: '● REC'; position: absolute; right: max(var(--gut), 70px); bottom: 12svh; font: 700 12px/1 var(--mono); letter-spacing: .1em; color: #e0463a; animation: rec 1.4s steps(1) infinite; }
+@keyframes rec { 50% { opacity: 0; } }
+
+/* Zodiac: felt-pen signs that turn into typed letters */
+.t-cipher { --cw: .82; letter-spacing: .14em; color: var(--fg); }
+.t-cipher .tc { position: relative; }
+.t-cipher .tc:nth-child(3n) { translate: 0 .03em; rotate: -1.6deg; }
+.t-cipher .tc:nth-child(3n + 1) { translate: 0 -.02em; rotate: 1.2deg; }
+.t-cipher .sg { position: absolute; left: 50%; top: 50%; width: .64em; height: .64em; translate: -50% -56%; fill: none; stroke: var(--acc); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; opacity: 0; overflow: visible; }
+
+/* Benjamin Button: brass, italic, backwards */
+.t-clock { --cw: .64; --cap: 22svh; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 500; text-transform: none; letter-spacing: 0; line-height: 1.02; color: var(--acc); }
+html:not(.fx-on) .t-clock .big, .t-clock .tc > span { background: linear-gradient(#f8e6ae, #d8a544 52%, #8a5f1c); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .04em .08em; }
+.t-clock small { color: var(--fg); font-size: .32em; }
+
+/* The Social Network: typed into a box */
+.t-network { --cw: .6; --cap: 13svh; --pf: 7.6vw; font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif; font-weight: 500; text-transform: lowercase; letter-spacing: 0; color: var(--fg); }
+.t-network .field { display: inline-block; position: relative; padding: .2em .5em .24em; border: .028em solid rgb(229 234 246 / .38); border-radius: .14em; background: rgb(229 234 246 / .05); white-space: nowrap; }
+.t-network .txt { display: block; }
+.t-network .caret { position: absolute; inset: .3em .5em; border-left: .045em solid var(--fg); animation: rec 1s steps(1) infinite; pointer-events: none; }
+.t-network .ring { position: absolute; inset: -.08em; border: .05em solid var(--acc); border-radius: .2em; box-shadow: 0 0 .5em color-mix(in srgb, var(--acc) 60%, transparent); opacity: 0; pointer-events: none; }
+
+/* The Girl with the Dragon Tattoo: cold white drops that run together. The black box and the high contrast turn
+   a blurred word into liquid; "lighten" then lets the black fall away against the chapter's own ground, which
+   the stage must paint for that to work. */
+.ch-hedeby .opener .stage { background: var(--bg); }
+.t-hedeby { --cw: .8; --cap: 19svh; font-family: 'Raleway', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; letter-spacing: .04em; line-height: 1.05; color: #fff; background: #000; filter: contrast(30); mix-blend-mode: lighten; }
+.fx-on .t-hedeby { padding: .5em .7em; }
+.t-hedeby .ink { display: block; }
+.t-hedeby small { font-size: .3em; letter-spacing: .3em; margin-bottom: .3em; }
+
+/* Gone Girl: thin, quiet, and then partly not there */
+.t-amy { --cw: 1.02; --cap: 11svh; --pf: 8vw; font-family: 'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-weight: 200; letter-spacing: .34em; color: var(--fg); }
+
+/* Mank: a title card */
+.t-mank { --cw: 1.16; --cap: 21svh; font-family: 'Limelight', Georgia, serif; font-weight: 400; letter-spacing: .08em; color: #f4f4f4; text-shadow: .012em .012em 0 #9a9a9a, .024em .024em 0 #8a8a8a, .036em .036em 0 #777, .048em .048em 0 #666, .06em .06em 0 #555, .072em .072em 0 #444; border: .09em double #eaeaea; animation: weave .3s steps(1) infinite; }
+.fx-on .t-mank { padding: .28em .9em .22em; }
+@keyframes weave { 0% { transform: translate(0, 0); } 33% { transform: translate(.4px, -.8px); } 66% { transform: translate(-.5px, .6px); } }
+
+/* The Killer: heavy, yellow, in the sight */
+.t-killer { --cw: .56; font-family: 'Anton', Impact, sans-serif; font-weight: 400; letter-spacing: .03em; color: var(--acc); }
+.t-killer .scope { position: absolute; left: 50%; top: 50%; width: 2.7em; height: 2.7em; margin: -1.35em 0 0 -1.35em; fill: none; stroke: var(--fg); stroke-width: .35; opacity: 0; pointer-events: none; overflow: visible; }
+.t-killer .scope circle + circle { fill: var(--fg); stroke: none; }
+.t-killer .ecg { position: absolute; left: -14%; top: 100%; width: 128%; height: .5em; fill: none; stroke: var(--acc); stroke-width: 2; overflow: visible; pointer-events: none; }
+.t-killer .ecg path { stroke-dasharray: 100; stroke-dashoffset: 100; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+
+/* The Further Mis-Adventures of Cliff Booth: neon */
+.t-booth { --cw: .88; --cap: 19svh; --pf: 9.6vw; line-height: 1.1; }
+.t-booth small { font-family: 'Pacifico', cursive; text-transform: none; font-size: .3em; letter-spacing: .01em; color: #fff3c0; text-shadow: 0 0 .2em #f0c24a, 0 0 .7em #e08a2a; margin-bottom: .2em; }
+.t-booth .big { font-family: 'Monoton', var(--display); font-weight: 400; letter-spacing: .03em; color: #ffe3f1; }
+html:not(.fx-on) .t-booth .big, .t-booth .big .tc > span { text-shadow: 0 0 .04em #fff, 0 0 .16em #ff5ea8, 0 0 .4em #ff2d87, 0 0 .9em #c2185b; }
+.t-booth .big .tc:nth-child(3) { animation: flick 4.3s steps(1) infinite; }
+@keyframes flick { 0%, 100% { opacity: 1; } 41% { opacity: .25; } 43% { opacity: 1; } 44% { opacity: .4; } 46% { opacity: 1; } 78% { opacity: .5; } 79% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) { .t-seven, .t-seven .tc, .t-seven::before, .t-seven::after, .t-mank, .t-booth .big .tc { animation: none; } }
 .op-tag { position: absolute; left: var(--gut); bottom: 12svh; max-width: 30ch; font-style: italic; font-weight: 300; font-size: clamp(1.25rem, 2.4vw, 2.1rem); line-height: 1.2; }
 
 .body { padding-block: clamp(80px, 14vh, 170px) clamp(56px, 8vh, 96px); }
@@ -215,7 +313,7 @@ body::after {
 .fx-on .scene { position: relative; height: var(--len); }
 .fx-on .scene > .stage { position: sticky; top: 0; }
 .fx-on [data-fx] { will-change: transform; }
-.fx-on .op-title { position: absolute; left: 50%; top: 50%; translate: -50% -50%; white-space: nowrap; padding: 0; font-size: min(26svh, calc(132vw / var(--ch, 10))); }
+.fx-on .op-title { position: absolute; left: 50%; top: 50%; translate: -50% -50%; white-space: nowrap; padding: 0; font-size: min(var(--cap, 26svh), calc(92vw / (var(--ch, 10) * var(--cw, .7)))); }
 .fx-on .op-hz { display: block; position: absolute; left: 0; right: 0; top: calc(50% + min(15svh, 9vw)); height: 1px; background: currentColor; opacity: .35; }
 
 /* cover */
@@ -302,8 +400,9 @@ html:not(.fx-on) .log .stage { height: auto; padding-block: 16vh; }
   .frame { width: calc(var(--gw, .5) * 92vw); }
   .fx-on .ev { align-content: start; padding-top: 14svh; gap: 14px; }
   .fx-on .ev-f { order: 3; }
-  .fx-on .op-title { white-space: normal; width: 100%; box-sizing: border-box; padding-inline: var(--gut); font-size: clamp(2rem, 11vw, 4.6rem); }
+  .fx-on .op-title { white-space: normal; width: 100%; box-sizing: border-box; padding-inline: var(--gut); font-size: var(--pf, clamp(2rem, 11vw, 4.6rem)); }
   .fx-on .op-hz { display: none; }
+  .fx-on .t-mank { width: auto; white-space: nowrap; }
   .fx-on .cover-word { top: 31svh; }
   .fx-on .cover-ph { right: 50%; translate: 50% 0; bottom: 24svh; height: 30svh; }
   .fx-on .cover-ph img { height: calc(30svh - 28px); }
