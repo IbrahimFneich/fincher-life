@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fincher Life</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="An unofficial scrolling tribute to the work and life of David Fincher: thirteen films, each with one scene drawn in code that you scroll through, take after take.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('fx-on');</script>
+</head>
+<body>
+
+<button class="menu-btn" id="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Open the chapter index"><i></i><i></i><i></i></button>
+<p class="side-label mono" id="side" aria-hidden="true"></p>
+<div class="hud mono" id="hud" aria-hidden="true"><span id="hud-film">Take one</span><span id="hud-tc">00:00:00:00</span><span id="hud-note">24 fps</span></div>
+<button class="sound-btn mono" id="sound" aria-pressed="false">Sound off</button>
+<dialog class="menu" id="menu" aria-label="Chapters">
+  <form method="dialog"><button class="menu-x" aria-label="Close the chapter index">Close</button></form>
+  <p class="mono menu-k">Work and life of David Fincher</p>
+  <ol class="menu-list" id="menu-list"></ol>
+</dialog>
+<dialog class="notes" id="notes" aria-label="What is new"></dialog>
+
+<main>
+
+
+<!-- ============ COVER ============ -->
+<header class="scene cover" id="top" data-sound="hush" data-scene="takes">
+  <div class="stage">
+    <canvas class="cv" aria-hidden="true"></canvas>
+    <p class="cover-meta mono"><span>Work and life of David Fincher</span><span>An unofficial tribute</span></p>
+    <h1 class="cover-word" aria-label="Fincher"><span class="cw" data-fx="ls .5em .06em 0 .26 out | bl 30px 0px 0 .2 | o 0 1 0 .14 | o 1 0 .5 .62">Fincher</span></h1>
+    <figure class="cover-ph" data-fx="o 0 1 .16 .26 | y 40px 0px .16 .3 out | o 1 0 .5 .6">
+      <img src="assets/fincher-london-2023.jpg" alt="David Fincher in a pale linen suit and black-rimmed glasses, hands clasped, at the London Film Festival in 2023" width="866" height="1300">
+      <figcaption class="mono">London, 2023</figcaption>
+    </figure>
+    <p class="cover-line l1" data-fx="o 0 1 .2 .27 | y 40px 0px .2 .3 out | o 1 0 .5 .58">Born in Denver, Colorado, on 28 August 1962.</p>
+    <p class="cover-line l2" data-fx="o 0 1 .3 .37 | y 40px 0px .3 .4 out | o 1 0 .5 .58">Thirteen feature films, shot take after take until nothing in the frame is there by accident.</p>
+    <p class="cover-hint mono" data-fx="o 1 0 0 .05">Scroll down. Every step is another take.</p>
+  </div>
+</header>
+
+<!-- ============ PROLOGUE ============ -->
+<section class="band paper intro" id="intro" data-sound="hush" data-label="Prologue">
+  <div class="wrap">
+    <p class="kicker mono">Prologue</p>
+    <p class="statement" data-words>David Fincher makes films about people who cannot stop looking: at a killer's notebooks, at a cipher, at a screen, at each other. He films a scene again and again until it is exact. So this page is kept like a case file: short entries, dates, numbers, and for each film one scene that you scroll through.</p>
+    <ul class="facts">
+      <li><b data-total="films" data-roll>13</b><span>feature films, 1992 to 2026</span></li>
+      <li><b data-total="hours" data-roll>29</b><span>hours of running time, back to back</span></li>
+      <li><b data-total="wins" data-roll>9</b><span>Academy Awards won by his films</span></li>
+      <li><b data-total="noms" data-roll>40</b><span>Academy Award nominations, before any for the thirteenth film</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ LIFE ============ -->
+<section class="band paper life" id="life" data-sound="hush" data-label="Life">
+  <div class="scene tl" style="--len:1370vh">
+    <div class="stage tl-stage">
+      <p class="tl-head mono">Life</p>
+      <article class="ev"><p class="ev-y">1962</p><div class="ev-t"><p>Born on 28 August in Denver. His father, Jack Fincher, is a reporter and bureau chief for <em>Life</em> magazine and an author. His mother, Claire, is a mental health nurse who works in drug addiction programmes.</p></div><figure class="ev-f frame" style="--gw:.4"><span>Denver</span></figure></article>
+      <article class="ev"><p class="ev-y">1964</p><div class="ev-t"><p>The family moves to San Anselmo, in Marin County, north of San Francisco. “George Lucas lived two doors down from my house.” In 1972 <em>American Graffiti</em> is filmed nearby, and he watches.</p></div><figure class="ev-f frame" style="--gw:.46"><span>Marin<br>County</span></figure></article>
+      <article class="ev"><p class="ev-y">1970</p><div class="ev-t"><p>At about eight he sees how <em>Butch Cassidy and the Sundance Kid</em> was made, and understands that films are made by people. He gets a Super 8 camera.</p></div><figure class="ev-f frame" style="--gw:.4"><span>Super 8</span></figure></article>
+      <article class="ev"><p class="ev-y">1976</p><div class="ev-t"><p>The family moves to Ashland, Oregon. At high school he directs plays and designs sets and lighting. Outside it he works as a cinema projectionist and as a production assistant on a television news programme.</p></div><figure class="ev-f frame" style="--gw:.42"><span>Ashland,<br>Oregon</span></figure></article>
+      <article class="ev"><p class="ev-y">1983</p><div class="ev-t"><p>No film school. After a first job at Korty Films he is at Industrial Light &amp; Magic: assistant cameraman on <em>Return of the Jedi</em>, then matte photography on <em>Indiana Jones and the Temple of Doom</em>. Not a painter, he points out: “I shot the paintings; I was a photographer.”</p></div><figure class="ev-f frame" style="--gw:.44"><span>ILM</span></figure></article>
+      <article class="ev"><p class="ev-y">1985</p><div class="ev-t"><p>A thirty-second film for the American Cancer Society, made for 25,000 dollars, shows a fetus smoking a cigarette. Two of the three big American networks refuse to air it. It gets him noticed.</p></div><figure class="ev-f frame" style="--gw:.38"><span>30<br>seconds</span></figure></article>
+      <article class="ev"><p class="ev-y">1986</p><div class="ev-t"><p>Co-founds Propaganda Films with Steve Golin, Sigurjón Sighvatsson, Dominic Sena and others. Within four years the company is making almost a third of the music videos in the United States.</p></div><figure class="ev-f frame" style="--gw:.5"><span>Propaganda<br>Films</span></figure></article>
+      <article class="ev"><p class="ev-y">1990</p><div class="ev-t"><p>At the MTV Video Music Awards three of the nominations for best direction are his. “Vogue” wins, a year after “Express Yourself” did. “I didn't go to film school. MTV was my film school.”</p></div><figure class="ev-f frame" style="--gw:.4"><span>MTV</span></figure></article>
+      <article class="ev"><p class="ev-y">1992</p><div class="ev-t"><p><em>Alien 3</em>, his first feature, opens on 22 May. He was 27 when he was given it. Asked later whether he had disowned it: “I never owned it.”</p></div><figure class="ev-f frame wide" style="--gw:.66"><span>First<br>feature</span></figure></article>
+      <article class="ev"><p class="ev-y">2003</p><div class="ev-t"><p>His father dies, leaving a screenplay about the man who wrote <em>Citizen Kane</em>. That year's work in advertising wins him the Directors Guild award for commercials.</p></div><figure class="ev-f frame" style="--gw:.4"><span>Jack<br>Fincher</span></figure></article>
+      <article class="ev"><p class="ev-y">2009</p><div class="ev-t"><p><em>The Curious Case of Benjamin Button</em> is nominated for thirteen Academy Awards. One of them is his first for directing.</p></div><figure class="ev-f frame" style="--gw:.36"><span>13</span></figure></article>
+      <article class="ev"><p class="ev-y">2010</p><div class="ev-t"><p><em>The Social Network</em> opens the New York Film Festival on 24 September. It brings him the Golden Globe and the BAFTA for directing, and a second Academy Award nomination.</p></div><figure class="ev-f frame photo" style="--gw:.54"><img src="assets/fincher-newyork-2010.jpg" alt="David Fincher in a dark jacket and striped shirt, sitting with a microphone on his knee and looking to one side" width="1008" height="1300" loading="lazy"><figcaption class="mono">New York, 2010. Photo: Raffi Asdourian, CC BY 2.0</figcaption></figure></article>
+      <article class="ev"><p class="ev-y">2012</p><div class="ev-t"><p>In Paris on 3 January for the French premiere of <em>The Girl with the Dragon Tattoo</em>, shot in Sweden from September 2010.</p></div><figure class="ev-f frame photo" style="--gw:.8"><img src="assets/fincher-paris-2012.jpg" alt="David Fincher in a dark suit and tie, speaking in front of a cinema screen" width="1300" height="866" loading="lazy"><figcaption class="mono">Paris, 2012. Photo: Elen Nivrae, CC BY 2.0</figcaption></figure></article>
+      <article class="ev"><p class="ev-y">2013</p><div class="ev-t"><p><em>House of Cards</em> arrives on Netflix on 1 February. He is an executive producer and directs the first two episodes. The first one wins him the Emmy for directing a drama series.</p></div><figure class="ev-f frame" style="--gw:.4"><span>Emmy</span></figure></article>
+      <article class="ev"><p class="ev-y">2014</p><div class="ev-t"><p><em>Gone Girl</em> opens the New York Film Festival on 26 September. It becomes the highest-grossing of all his films.</p></div><figure class="ev-f frame photo" style="--gw:.5"><img src="assets/fincher-newyork-2014.jpg" alt="David Fincher in a dark suit and glasses, resting his chin on his fist beside a microphone" width="975" height="1300" loading="lazy"><figcaption class="mono">New York, 2014. Photo: aphrodite-in-nyc, CC BY 2.0</figcaption></figure></article>
+      <article class="ev"><p class="ev-y">2017</p><div class="ev-t"><p><em>Mindhunter</em> begins on 13 October: two seasons about the FBI agents who first sat down with serial killers and asked them why. He directs seven of its nineteen episodes.</p></div><figure class="ev-f frame" style="--gw:.46"><span>Mind-<br>hunter</span></figure></article>
+      <article class="ev"><p class="ev-y">2020</p><div class="ev-t"><p><em>Mank</em>, from his father's screenplay: “this has been 29 years in the making.” That November he says he has signed with Netflix for four more years.</p></div><figure class="ev-f frame bw" style="--gw:.5"><span>Black<br>and white</span></figure></article>
+      <article class="ev"><p class="ev-y">2023</p><div class="ev-t"><p><em>The Killer</em> competes in Venice on 3 September. In October he is at the Cinémathèque française in Paris.</p></div><figure class="ev-f frame photo" style="--gw:.44"><img src="assets/fincher-paris-2023.jpg" alt="David Fincher in a cap, black-rimmed glasses and a beige raincoat, smiling, in the hall of the Cinémathèque française" width="754" height="1300" loading="lazy"><figcaption class="mono">Paris, 2023. Photo: ManoSolo13241324, CC BY-SA 4.0</figcaption></figure></article>
+      <article class="ev"><p class="ev-y">2026</p><div class="ev-t"><p><em>The Further Mis-Adventures of Cliff Booth</em> opens on IMAX screens on 25 November and on Netflix on 23 December. His deal with Netflix runs to 2027, and in September it was reported that he will not renew it.</p></div><figure class="ev-f frame wide" style="--gw:.66"><span>Thirteen</span></figure></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW HE WORKS ============ -->
+<section class="band ink onset" id="onset" data-sound="hush" data-label="How he works">
+  <div class="wrap">
+    <p class="kicker mono">In his own words</p>
+    <h2 class="sect-h" data-words>How he works</h2>
+    <ol class="rules">
+      <li data-fx="x -40vw 0vw .1 .45 out | o 0 1 .1 .4"><b>Again.</b><span>“I hate earnestness in performance. Usually by take 17 the earnestness is gone.” The opening scene of <em>The Social Network</em> took 99.</span></li>
+      <li data-fx="x 40vw 0vw .14 .5 out | o 0 1 .14 .45"><b>The oath.</b><span>“I've taken tens of millions of dollars of somebody's money and I owe it to make the best possible movie that I can muster on any given day. That's my responsibility. That's my oath of office.”</span></li>
+      <li data-fx="x -40vw 0vw .18 .55 out | o 0 1 .18 .5"><b>That word.</b><span>“I think that ‘perfectionism’ is a term that's thrown about mostly by people who are lazy.”</span></li>
+      <li data-fx="x 40vw 0vw .22 .6 out | o 0 1 .22 .55"><b>The camera.</b><span>It moves when the actor moves and stops when the actor stops. One of his operators says he corrects a frame by single scan lines, and often joins two takes with a split screen.</span></li>
+      <li data-fx="x -40vw 0vw .26 .65 out | o 0 1 .26 .6"><b>Effects you do not see.</b><span><em>Zodiac</em> has more than 200 effects shots: digital blood, and a San Francisco street corner of 1969 rebuilt in a computer.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ THE VIDEOS ============ -->
+<section class="band log" id="videos" data-sound="hush" data-label="The videos">
+  <div class="scene" style="--len:520vh">
+    <div class="stage">
+      <p class="kicker mono">Before the films, and between them</p>
+      <h2 class="log-h">More than fifty music videos</h2>
+      <p class="log-sub">“I didn't go to film school. MTV was my film school.”</p>
+      <ol class="log-rows" aria-label="Music videos he directed, a selection">
+        <li><b>1989</b><i>Paula Abdul</i><span>“Straight Up”</span><em>one of four for her that year</em></li>
+        <li><b>1989</b><i>Madonna</i><span>“Express Yourself”</span><em>MTV award for direction; a reported five million dollars</em></li>
+        <li><b>1989</b><i>Madonna</i><span>“Oh Father”</span><em>nominated for a Grammy</em></li>
+        <li><b>1989</b><i>Don Henley</i><span>“The End of the Innocence”</span><em>nominated for direction at MTV, 1990</em></li>
+        <li><b>1989</b><i>Aerosmith</i><span>“Janie's Got a Gun”</span><em>nominated for direction at MTV, 1990</em></li>
+        <li><b>1990</b><i>Madonna</i><span>“Vogue”</span><em>MTV award for direction</em></li>
+        <li><b>1990</b><i>George Michael</i><span>“Freedom! '90”</span><em></em></li>
+        <li><b>1990</b><i>Billy Idol</i><span>“Cradle of Love”</span><em></em></li>
+        <li><b>1992</b><i>Michael Jackson</i><span>“Who Is It”</span><em>the year of Alien 3</em></li>
+        <li><b>1993</b><i>Madonna</i><span>“Bad Girl”</span><em></em></li>
+        <li><b>1994</b><i>The Rolling Stones</i><span>“Love Is Strong”</span><em>Grammy for best music video</em></li>
+        <li><b>2005</b><i>Nine Inch Nails</i><span>“Only”</span><em>five years before Trent Reznor scores a film for him</em></li>
+        <li><b>2013</b><i>Justin Timberlake, Jay-Z</i><span>“Suit &amp; Tie”</span><em>MTV award for direction; Grammy</em></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 ALIEN 3 ============ -->
+<section class="chapter ch-fury" id="alien3" data-sound="fury" data-title="Alien 3" data-year="1992" data-min="114" data-budget="$50M" data-gross="$160M" data-oscars="0/1" data-format="Alex Thomson">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>01</span><span>1992</span><span>114 min</span><span>Fiorina 161</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Alien 3</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A prison at the end of space, and no weapons.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">Ripley's escape pod comes down on Fiorina 161, a prison planet with a lead works, shaven-headed inmates and no weapons. Something came down with her.</p>
+    <div class="cols">
+      <p>Fincher was 27 when he was given the job, after the first director, Vincent Ward, left with his idea of a wooden satellite lived in by monks. Shooting began at Pinewood on 14 January 1991 without a finished script, with seven million dollars already spent. The cinematographer Jordan Cronenweth left after two weeks because of illness, and Alex Thomson took over.</p>
+      <p>The studio stopped the London shoot when it was 23 days over schedule, and more was filmed in Los Angeles that December. Fincher has never called the film his. Asked whether he had disowned it, he said: “I never owned it.” It was nominated for the Academy Award for visual effects.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Screenplay</dt><dd data-people>David Giler, Walter Hill, Larry Ferguson</dd></div>
+      <div><dt>Story</dt><dd>Vincent Ward</dd></div>
+      <div><dt>Starring</dt><dd data-people>Sigourney Weaver, Charles S. Dutton, Charles Dance, Brian Glover, Paul McGann, Lance Henriksen</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Alex Thomson</dd></div>
+      <div><dt>Music</dt><dd data-people>Elliot Goldenthal</dd></div>
+      <div><dt>Editing</dt><dd data-people>Terry Rawlings</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="fury"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“No one hated it more than me; to this day, no one hates it more than me.”</p><cite class="mono">Fincher on Alien 3, to The Guardian</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>27</b><span>his age when he was given the film</span></li>
+      <li><b data-roll>3</b><span>times he was fired off it, by his own count</span></li>
+      <li><b>$<i data-roll>160</i>M</b><span>worldwide</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 02 SE7EN ============ -->
+<section class="chapter ch-seven" id="seven" data-sound="seven" data-title="Se7en" data-year="1995" data-min="127" data-budget="$33M" data-gross="$330M" data-oscars="0/1" data-format="Darius Khondji">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>02</span><span>1995</span><span>127 min</span><span>A city with no name</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Se7en</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Seven days of rain.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">A detective with one week left before he retires and a young one who has just arrived are handed a murder. Then another. Somebody is working through the seven deadly sins.</p>
+    <div class="cols">
+      <p>Fincher was sent Andrew Kevin Walker's original script by mistake: the studio's own draft no longer ended with the box. He insisted on the original, and Brad Pitt agreed to star only if that ending stayed. During the shoot Pitt went through a windshield and cut tendons in his left hand, and the cast on his arm was written into the story.</p>
+      <p>The titles were directed by Kyle Cooper, with lettering scratched by hand, cut by Angus Wall and filmed by Harris Savides. They replaced an opening on a train that was too expensive to shoot. Some prints for the big cities were made with a silver-retention process that deepens the blacks. The film cost about 33 million dollars and took 327 million in its first run.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Written by</dt><dd data-people>Andrew Kevin Walker</dd></div>
+      <div><dt>Starring</dt><dd data-people>Brad Pitt, Morgan Freeman, Gwyneth Paltrow, Kevin Spacey, R. Lee Ermey, John C. McGinley</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Darius Khondji</dd></div>
+      <div><dt>Music</dt><dd data-people>Howard Shore</dd></div>
+      <div><dt>Editing</dt><dd data-people>Richard Francis-Bruce</dd></div>
+      <div><dt>Sound design</dt><dd data-people>Ren Klyce</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="seven"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“…my second movie, Seven, was my movie, Andy Walker's movie, Brad Pitt's, Morgan Freeman's and Kevin Spacey's movie.”</p><cite class="mono">Fincher, to Playboy, 2014</cite></blockquote>
+    <ul class="stats">
+      <li><b>$<i data-roll>327</i>M</b><span>worldwide in its first run, on about 33 million</span></li>
+      <li><b data-roll>127</b><span>minutes</span></li>
+      <li><b data-roll>1</b><span>Academy Award nomination, for film editing</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 03 THE GAME ============ -->
+<section class="chapter ch-game" id="game" data-sound="game" data-title="The Game" data-year="1997" data-min="128" data-budget="$70M" data-gross="$109M" data-oscars="0/0" data-format="Harris Savides">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>03</span><span>1997</span><span>128 min</span><span>San Francisco</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">The Game</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A present for the man who has everything.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">For his forty-eighth birthday a rich, cold banker is given a card from a company called Consumer Recreation Services. He signs up. After that, nothing in his life can be trusted.</p>
+    <div class="cols">
+      <p>Michael Douglas is Nicholas Van Orton; Sean Penn is the brother who gives him the present. Fincher had meant to make it before <em>Se7en</em>, but Brad Pitt's dates changed the order. Filming began in San Francisco in August 1996 and lasted a hundred days, much of it at night, with the Filoli estate standing in for the Van Orton house.</p>
+      <p>The close-ups inside the sinking taxi were shot in a tank at Sony Pictures Studios. It is his first film photographed by Harris Savides, and the first produced by Ceán Chaffin, who has produced every one since. Looking back, he took her side against his own film: “We didn't figure out the third act, and it was my fault.”</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Written by</dt><dd data-people>John Brancato, Michael Ferris</dd></div>
+      <div><dt>Producers include</dt><dd data-people>Ceán Chaffin</dd></div>
+      <div><dt>Starring</dt><dd data-people>Michael Douglas, Sean Penn, Deborah Kara Unger, James Rebhorn, Peter Donat, Carroll Baker</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Harris Savides</dd></div>
+      <div><dt>Music</dt><dd data-people>Howard Shore</dd></div>
+      <div><dt>Editing</dt><dd data-people>James Haygood</dd></div>
+      <div><dt>Sound design</dt><dd data-people>Ren Klyce</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="game"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <ul class="stats">
+      <li><b data-roll>100</b><span>days of shooting, much of it at night</span></li>
+      <li><b data-roll>48</b><span>the birthday the game is a present for</span></li>
+      <li><b data-roll>128</b><span>minutes</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 04 FIGHT CLUB ============ -->
+<section class="chapter ch-soap" id="fightclub" data-sound="soap" data-title="Fight Club" data-year="1999" data-min="139" data-budget="$63M" data-gross="$102M" data-oscars="0/1" data-format="Jeff Cronenweth">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>04</span><span>1999</span><span>139 min</span><span>Basements</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Fight Club</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">He cannot sleep.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">A man who cannot sleep meets a soap salesman on a plane. In the basement of a bar they start a club with eight rules, and it does not stay in the basement.</p>
+    <div class="cols">
+      <p>From Chuck Palahniuk's novel, adapted by Jim Uhls. The film opens with a ninety-second pull-back that starts in the fear centre of the narrator's brain and comes out through his skin to the barrel of a gun. Before Tyler Durden is introduced he flashes up for one frame at a time: at the office copier, in a doctor's hallway, at a support group.</p>
+      <p>The shoot ran 138 days and used more than 1,500 rolls of film, about three times the average. It opened at number one and still fell short of what the studio expected. Then the DVD came out, on 6 June 2000: more than six million copies sold on DVD and video in ten years. It was nominated for the Academy Award for sound effects editing.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Screenplay</dt><dd data-people>Jim Uhls</dd></div>
+      <div><dt>Novel</dt><dd>Chuck Palahniuk</dd></div>
+      <div><dt>Producers include</dt><dd data-people>Ceán Chaffin</dd></div>
+      <div><dt>Starring</dt><dd data-people>Brad Pitt, Edward Norton, Helena Bonham Carter, Meat Loaf, Jared Leto, Zach Grenier</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Jeff Cronenweth</dd></div>
+      <div><dt>Music</dt><dd data-people>The Dust Brothers</dd></div>
+      <div><dt>Editing</dt><dd data-people>James Haygood</dd></div>
+      <div><dt>Sound design</dt><dd data-people>Ren Klyce</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="soap"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <p class="aside">The cinematographer, Jeff Cronenweth, is the son of the man who had to leave <em>Alien 3</em> after two weeks.</p>
+    <ul class="stats">
+      <li><b data-roll>138</b><span>days of shooting</span></li>
+      <li><b data-roll>1,500</b><span>rolls of film, about three times the average</span></li>
+      <li><b><i data-roll>6</i>M+</b><span>copies sold on DVD and video in ten years</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 05 PANIC ROOM ============ -->
+<section class="chapter ch-room" id="panicroom" data-sound="room" data-title="Panic Room" data-year="2002" data-min="112" data-budget="$48M" data-gross="$197M" data-oscars="0/0" data-format="Conrad W. Hall, Darius Khondji">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>05</span><span>2002</span><span>112 min</span><span>New York, one night</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Panic Room</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">One house, one night, one steel door.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">A mother and her daughter spend their first night in a New York townhouse that has a steel-walled safe room. Three men break in. What they want is inside that room.</p>
+    <div class="cols">
+      <p>Written by David Koepp. The whole townhouse was built on a soundstage, for six million dollars, so that the camera could go anywhere in it. In one shot, which the crew called the Big Shot, it travels right through the house, through the handle of a pot on the kitchen counter and into a keyhole: filmed pieces joined to a computer model of the set, planned at two minutes and fifty-one seconds.</p>
+      <p>Nicole Kidman began the film as Meg and left with a knee injury after about two weeks. Jodie Foster had one week to prepare, and five weeks into the shoot learned she was pregnant. Darius Khondji was replaced as cinematographer by Conrad W. Hall. One five-second shot, of a medical kit being dropped, was filmed more than a hundred times.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Written by</dt><dd data-people>David Koepp</dd></div>
+      <div><dt>Producers include</dt><dd data-people>Ceán Chaffin</dd></div>
+      <div><dt>Starring</dt><dd data-people>Jodie Foster, Kristen Stewart, Forest Whitaker, Dwight Yoakam, Jared Leto, Patrick Bauchau</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Conrad W. Hall, Darius Khondji</dd></div>
+      <div><dt>Music</dt><dd data-people>Howard Shore</dd></div>
+      <div><dt>Editing</dt><dd data-people>James Haygood, Angus Wall</dd></div>
+      <div><dt>Sound design</dt><dd data-people>Ren Klyce</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="room"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“Panic Room was just graphic fun. I was playing around.”</p><cite class="mono">Fincher on the film's titles, to Art of the Title</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>2:51</b><span>the planned length of the shot through the house</span></li>
+      <li><b><i data-roll>100</i>+</b><span>takes of one five-second shot</span></li>
+      <li><b>$<i data-roll>6</i>M</b><span>for the house, built whole on a soundstage</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 06 ZODIAC ============ -->
+<section class="chapter ch-cipher" id="zodiac" data-sound="cipher" data-title="Zodiac" data-year="2007" data-min="157" data-budget="$65M" data-gross="$85M" data-oscars="0/0" data-format="Harris Savides">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>06</span><span>2007</span><span>157 min</span><span>San Francisco Bay, from 1969</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Zodiac</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A newspaper story that never got its last paragraph.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">In 1969 a man who calls himself the Zodiac starts killing people around San Francisco Bay and writing to the newspapers about it. A cartoonist at the <em>Chronicle</em> cannot leave the case alone, long after everyone else has.</p>
+    <div class="cols">
+      <p>James Vanderbilt's script follows Robert Graysmith's books. The film shows the attacks of 4 July 1969 at Blue Rock Springs in Vallejo, of 27 September at Lake Berryessa and of 11 October in Presidio Heights, and then spends two more hours on what came after: paperwork, handwriting, dead ends. Fincher was a child in Marin County at the time: “When you are seven years old, it's a pretty big deal to have police cars following your school bus.”</p>
+      <p>Harris Savides photographed it on the Thomson Viper, one of the first Hollywood features recorded as uncompressed digital video straight to drives; film cameras were kept for the slow-motion shots. More than 200 shots are effects that nobody is meant to notice. Of one scene with Mark Ruffalo and Jake Gyllenhaal, on the first day in San Francisco, 56 takes were shot. The 56th is in the film.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Screenplay</dt><dd data-people>James Vanderbilt</dd></div>
+      <div><dt>Books</dt><dd>Robert Graysmith</dd></div>
+      <div><dt>Producers include</dt><dd data-people>Ceán Chaffin</dd></div>
+      <div><dt>Starring</dt><dd data-people>Jake Gyllenhaal, Mark Ruffalo, Robert Downey Jr., Anthony Edwards, John Carroll Lynch, Brian Cox</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Harris Savides</dd></div>
+      <div><dt>Music</dt><dd data-people>David Shire</dd></div>
+      <div><dt>Editing</dt><dd data-people>Angus Wall</dd></div>
+      <div><dt>Production design</dt><dd data-people>Donald Graham Burt</dd></div>
+      <div><dt>Sound design</dt><dd data-people>Ren Klyce</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="cipher"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“You know, this is not a serial-killer movie; it's a newspaper story.”</p><cite class="mono">Fincher, to LA Weekly</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>56</b><span>takes of one scene on the first day. The 56th is in the film</span></li>
+      <li><b><i data-roll>200</i>+</b><span>effects shots nobody is meant to notice</span></li>
+      <li><b data-roll>157</b><span>minutes</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 07 THE CURIOUS CASE OF BENJAMIN BUTTON ============ -->
+<section class="chapter ch-clock" id="button" data-sound="clock" data-tc="rev" data-title="The Curious Case of Benjamin Button" data-year="2008" data-min="166" data-budget="$150M" data-gross="$336M" data-oscars="3/13" data-format="Claudio Miranda">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>07</span><span>2008</span><span>166 min</span><span>New Orleans, from 1918</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">The Curious Case of Benjamin Button</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A clock that runs the wrong way.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">A boy is born in New Orleans in 1918 with the body of a very old man, and grows younger every year. The girl he loves grows older. For a while, in the middle, they are the same age.</p>
+    <div class="cols">
+      <p>From a short story by F. Scott Fitzgerald, in a screenplay by Eric Roth. Steven Spielberg, Ron Howard, Spike Jonze and Gary Ross had all been attached to it before Fincher. His own father had died in 2003, and of Roth's draft he said: “it felt as though it was talking about an experience I'd had.” Filming began in New Orleans on 6 November 2006.</p>
+      <p>For the first 52 minutes Benjamin's head is made entirely by computer, in 325 shots. Smaller actors played the body with blue hoods over their heads; the film was shot and cut with a black dot where the face would go, and then Brad Pitt performed the face, over about five days. It was nominated for thirteen Academy Awards and won three: art direction, makeup and visual effects.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Screenplay</dt><dd data-people>Eric Roth</dd></div>
+      <div><dt>Short story</dt><dd>F. Scott Fitzgerald</dd></div>
+      <div><dt>Producers include</dt><dd data-people>Ceán Chaffin</dd></div>
+      <div><dt>Starring</dt><dd data-people>Brad Pitt, Cate Blanchett, Taraji P. Henson, Julia Ormond, Tilda Swinton, Jared Harris</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Claudio Miranda</dd></div>
+      <div><dt>Music</dt><dd data-people>Alexandre Desplat</dd></div>
+      <div><dt>Editing</dt><dd data-people>Kirk Baxter, Angus Wall</dd></div>
+      <div><dt>Production design</dt><dd data-people>Donald Graham Burt</dd></div>
+      <div><dt>Sound design</dt><dd data-people>Ren Klyce</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="clock"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“My father died in 2003, and I'd never been with someone when they died before.”</p><cite class="mono">Fincher, to Playboy, 2014</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>13</b><span>Academy Award nominations, three wins</span></li>
+      <li><b data-roll>325</b><span>shots in which Benjamin's head is made by computer</span></li>
+      <li><b data-roll>52</b><span>minutes before the head on screen is a filmed one</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 08 THE SOCIAL NETWORK ============ -->
+<section class="chapter ch-network" id="socialnetwork" data-sound="network" data-title="The Social Network" data-year="2010" data-min="120" data-budget="$40M" data-gross="$225M" data-oscars="3/8" data-format="Jeff Cronenweth">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>08</span><span>2010</span><span>120 min</span><span>Harvard, 2003</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">The Social Network</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Written in a dorm room, argued over in two law offices.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">In the autumn of 2003 a Harvard student is dumped in a bar, walks back to his room and starts writing code. The site he ends up with makes him a billionaire, and puts him across a table from his best friend's lawyers.</p>
+    <div class="cols">
+      <p>Aaron Sorkin wrote it from Ben Mezrich's book <em>The Accidental Billionaires</em>. The opening scene, two people talking in a bar, took 99 takes over two days, and Angus Wall spent three weeks cutting it. It was shot on RED cameras, and it was the first score by Trent Reznor and Atticus Ross, who have scored every film of his since.</p>
+      <p>The Winklevoss twins are one actor: Armie Hammer played both, with Josh Pence as the second body and Hammer's face put on afterwards. At the Henley regatta only three races could be filmed, so the look of a tilted lens was added later, to all 57 shots of the sequence. The film won three Academy Awards: adapted screenplay, original score and film editing.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Screenplay</dt><dd data-people>Aaron Sorkin</dd></div>
+      <div><dt>Book</dt><dd>Ben Mezrich</dd></div>
+      <div><dt>Producers include</dt><dd data-people>Ceán Chaffin</dd></div>
+      <div><dt>Starring</dt><dd data-people>Jesse Eisenberg, Andrew Garfield, Justin Timberlake, Armie Hammer, Rooney Mara</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Jeff Cronenweth</dd></div>
+      <div><dt>Music</dt><dd data-people>Trent Reznor, Atticus Ross</dd></div>
+      <div><dt>Editing</dt><dd data-people>Angus Wall, Kirk Baxter</dd></div>
+      <div><dt>Production design</dt><dd data-people>Donald Graham Burt</dd></div>
+      <div><dt>Sound design</dt><dd data-people>Ren Klyce</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="network"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“The first scene in a movie should teach the audience how to watch it.”</p><cite class="mono">Fincher, to Time Out, 2011</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>99</b><span>takes of the opening scene</span></li>
+      <li><b data-roll>3</b><span>Academy Awards, from eight nominations</span></li>
+      <li><b>$<i data-roll>225</i>M</b><span>worldwide</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 09 THE GIRL WITH THE DRAGON TATTOO ============ -->
+<section class="chapter ch-hedeby" id="dragontattoo" data-sound="hedeby" data-title="The Girl with the Dragon Tattoo" data-year="2011" data-min="158" data-budget="$90M" data-gross="$233M" data-oscars="1/5" data-format="Jeff Cronenweth">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>09</span><span>2011</span><span>158 min</span><span>Sweden</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">The Girl with the Dragon Tattoo</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A girl who vanished from an island in 1966.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">A disgraced journalist is hired to find out what happened to a girl who vanished from her family's island forty years ago. He gets help from a hacker in her twenties who trusts nobody.</p>
+    <div class="cols">
+      <p>From Stieg Larsson's novel, adapted by Steven Zaillian. Shooting began in Stockholm in September 2010 and moved to Uppsala in October; Hofsta, a mansion of the eighteenth century, stood in for the Vanger estate. It was shot entirely on RED cameras.</p>
+      <p>The title sequence was made by Blur Studio, with Tim Miller as creative director, to “Immigrant Song” sung by Karen O with Trent Reznor and Atticus Ross. Fincher's pitch to Reznor: “What do you think of doing a cover of ‘Immigrant Song’ and doing it with a woman?” The film was nominated for five Academy Awards and won for film editing.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Screenplay</dt><dd data-people>Steven Zaillian</dd></div>
+      <div><dt>Novel</dt><dd>Stieg Larsson</dd></div>
+      <div><dt>Producers include</dt><dd data-people>Ceán Chaffin</dd></div>
+      <div><dt>Starring</dt><dd data-people>Daniel Craig, Rooney Mara, Christopher Plummer, Stellan Skarsgård, Robin Wright, Joely Richardson</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Jeff Cronenweth</dd></div>
+      <div><dt>Music</dt><dd data-people>Trent Reznor, Atticus Ross</dd></div>
+      <div><dt>Editing</dt><dd data-people>Kirk Baxter, Angus Wall</dd></div>
+      <div><dt>Production design</dt><dd data-people>Donald Graham Burt</dd></div>
+      <div><dt>Sound design</dt><dd data-people>Ren Klyce</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="hedeby"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“…if I can tee up a mood or prepare people for what we're going to be talking about, then I feel like that's worth it.”</p><cite class="mono">Fincher on title sequences, to Art of the Title</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>158</b><span>minutes</span></li>
+      <li><b data-roll>5</b><span>Academy Award nominations, one win</span></li>
+      <li><b>$<i data-roll>233</i>M</b><span>worldwide</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 10 GONE GIRL ============ -->
+<section class="chapter ch-amy" id="gonegirl" data-sound="amy" data-title="Gone Girl" data-year="2014" data-min="149" data-budget="$61M" data-gross="$371M" data-oscars="0/1" data-format="Jeff Cronenweth">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>10</span><span>2014</span><span>149 min</span><span>Missouri</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Gone Girl</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">The morning of the fifth anniversary.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">On the morning of their fifth anniversary Nick Dunne comes home to an open door and no wife. Within days the whole country is watching him, and has made up its mind.</p>
+    <div class="cols">
+      <p>Gillian Flynn adapted her own novel. The film opens on the back of Amy Dunne's head and closes on the same picture. Rosamund Pike was nominated for the Academy Award for best actress. Fincher called the film “high seriousness in little dishes of candy.”</p>
+      <p>By the count of his producer, Ceán Chaffin, he shot as many as fifty takes a scene on average, though one shot was done in two. It was the first Hollywood feature cut entirely in Premiere Pro, by Kirk Baxter, his only editor from here on. It took about 370 million dollars around the world: more than any other film of his.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Screenplay, from her novel</dt><dd data-people>Gillian Flynn</dd></div>
+      <div><dt>Producers include</dt><dd data-people>Ceán Chaffin</dd></div>
+      <div><dt>Starring</dt><dd data-people>Ben Affleck, Rosamund Pike, Neil Patrick Harris, Tyler Perry, Carrie Coon, Kim Dickens</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Jeff Cronenweth</dd></div>
+      <div><dt>Music</dt><dd data-people>Trent Reznor, Atticus Ross</dd></div>
+      <div><dt>Editing</dt><dd data-people>Kirk Baxter</dd></div>
+      <div><dt>Production design</dt><dd data-people>Donald Graham Burt</dd></div>
+      <div><dt>Sound design</dt><dd data-people>Ren Klyce</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="amy"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“Most interesting to me was the idea of our collective narcissism as it relates to coupling.”</p><cite class="mono">Fincher, to Film Comment</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>50</b><span>takes a scene, on average, by his producer's count</span></li>
+      <li><b>$<i data-roll>371</i>M</b><span>worldwide, the most of any of his films</span></li>
+      <li><b data-roll>149</b><span>minutes</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ TELEVISION ============ -->
+<section class="band log" id="television" data-sound="hush" data-label="Television">
+  <div class="scene" style="--len:420vh">
+    <div class="stage">
+      <p class="kicker mono">2014 to 2020: six years without a feature film</p>
+      <h2 class="log-h">Television</h2>
+      <p class="log-sub">Four Emmys from ten nominations: one for directing, three as an executive producer.</p>
+      <ol class="log-rows" aria-label="His television work">
+        <li><b>2013</b><i>House of Cards</i><span>executive producer; directs episodes 1 and 2</span><em>Emmy for directing, for the first episode</em></li>
+        <li><b>2017</b><i>Mindhunter, season 1</i><span>ten episodes; directs 1, 2, 9 and 10</span><em>from 13 October</em></li>
+        <li><b>2019</b><i>Mindhunter, season 2</i><span>nine episodes; directs the first three</span><em>put on hold in 2020; he confirmed the end in 2023</em></li>
+        <li><b>2019</b><i>Love, Death + Robots</i><span>executive producer</span><em>created by Tim Miller; three Emmys</em></li>
+        <li><b>2021</b><i>Voir</i><span>executive producer</span><em>six video essays about cinema</em></li>
+        <li><b>2022</b><i>“Bad Travelling”</i><span>directs; 21 minutes, animated</span><em>written by Andrew Kevin Walker</em></li>
+        <li><b>2025</b><i>“Can't Stop”</i><span>directs; 6 minutes, animated</span><em>the Red Hot Chili Peppers as marionettes</em></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 MANK ============ -->
+<section class="chapter ch-mank" id="mank" data-sound="mank" data-title="Mank" data-year="2020" data-min="131" data-budget="$25M" data-gross="—" data-oscars="2/10" data-format="Erik Messerschmidt">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>11</span><span>2020</span><span>131 min</span><span>Black and white</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">Mank</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A writer in bed, a deadline, and a publisher he used to dine with.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">In 1940 Herman J. Mankiewicz, a screenwriter with a broken leg and a thirst, is put in a guest house in the desert to write a script for Orson Welles. It becomes <em>Citizen Kane</em>, and a portrait of people he used to have dinner with.</p>
+    <div class="cols">
+      <p>The script is by Jack Fincher, his father, who died in 2003. David Fincher first meant to make it after <em>The Game</em>, and his insistence on black and white stalled it. When it finally came out he said: “this has been 29 years in the making.”</p>
+      <p>Erik Messerschmidt photographed it on a RED camera with a monochrome sensor. Trent Reznor and Atticus Ross scored it for instruments of the period, each musician recording at home during the pandemic. Charles Dance said one scene took more than a hundred takes; Amanda Seyfried said one of hers took over a week and two hundred. It was nominated for ten Academy Awards and won two, for cinematography and production design.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Written by</dt><dd data-people>Jack Fincher</dd></div>
+      <div><dt>Producers include</dt><dd data-people>Ceán Chaffin</dd></div>
+      <div><dt>Starring</dt><dd data-people>Gary Oldman, Amanda Seyfried, Lily Collins, Arliss Howard, Tom Burke, Charles Dance</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Erik Messerschmidt</dd></div>
+      <div><dt>Music</dt><dd data-people>Trent Reznor, Atticus Ross</dd></div>
+      <div><dt>Editing</dt><dd data-people>Kirk Baxter</dd></div>
+      <div><dt>Production design</dt><dd data-people>Donald Graham Burt</dd></div>
+      <div><dt>Sound design</dt><dd data-people>Ren Klyce</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="mank"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“…it became a story about a guy finding his voice, and a guy finding out that things that he said mattered.”</p><cite class="mono">Fincher, to Little White Lies</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>10</b><span>Academy Award nominations, two wins</span></li>
+      <li><b data-roll>29</b><span>years in the making, in his words</span></li>
+      <li><b data-roll>200</b><span>takes of one scene, by Amanda Seyfried's count</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 12 THE KILLER ============ -->
+<section class="chapter ch-killer" id="killer" data-sound="killer" data-title="The Killer" data-year="2023" data-min="118" data-budget="—" data-gross="—" data-oscars="0/0" data-format="Erik Messerschmidt">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>12</span><span>2023</span><span>118 min</span><span>Six chapters</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">The Killer</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">A man with a plan misses.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">A hired killer waits for days at a window in Paris, talks himself through his rules, and misses. Then he works his way back up the chain of the people who hired him.</p>
+    <div class="cols">
+      <p>From the French comic series by Matz and Luc Jacamon, first published in 1998, adapted by Andrew Kevin Walker, the writer of <em>Se7en</em>. It is told in six chapters, each named for a place and a person: Paris, the Target; the Dominican Republic, the Hideout; New Orleans, the Lawyer; Florida, the Brute; New York, the Expert; Chicago, the Client.</p>
+      <p>Michael Fassbender's killer listens to The Smiths while he works, a choice made in post-production. “I like it as a meditation tape,” Fincher said. His camera almost never leaves the tripod; in the Dominican chapter it does. The film opened in competition in Venice on 3 September 2023 and reached Netflix on 10 November.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Screenplay</dt><dd data-people>Andrew Kevin Walker</dd></div>
+      <div><dt>Comic</dt><dd>Matz, Luc Jacamon</dd></div>
+      <div><dt>Producers include</dt><dd data-people>Ceán Chaffin</dd></div>
+      <div><dt>Starring</dt><dd data-people>Michael Fassbender, Tilda Swinton, Charles Parnell, Arliss Howard, Sala Baker, Sophie Charlotte</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Erik Messerschmidt</dd></div>
+      <div><dt>Music</dt><dd data-people>Trent Reznor, Atticus Ross</dd></div>
+      <div><dt>Editing</dt><dd data-people>Kirk Baxter</dd></div>
+      <div><dt>Production design</dt><dd data-people>Donald Graham Burt</dd></div>
+      <div><dt>Sound design</dt><dd data-people>Ren Klyce</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="killer"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“I don't really think of the movie as an assassin movie… I think of it more as a revenge movie.”</p><cite class="mono">Fincher, to Rolling Stone</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>6</b><span>chapters, six places</span></li>
+      <li><b data-roll>118</b><span>minutes</span></li>
+      <li><b data-roll>1998</b><span>the year the comic first appeared</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 13 THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH ============ -->
+<section class="chapter ch-booth" id="cliffbooth" data-sound="booth" data-title="The Further Mis-Adventures of Cliff Booth" data-year="2026" data-min="143" data-budget="$120M*" data-gross="$8.5M*" data-oscars="0/0" data-format="Erik Messerschmidt">
+  <div class="scene opener" style="--len:220vh">
+    <div class="stage">
+      <p class="op-meta mono"><span>13</span><span>2026</span><span>143 min</span><span>Hollywood, 1977</span></p>
+      <h2 class="op-title" data-fx="ls .9em .06em 0 .5 out | bl 26px 0px 0 .42 | o 0 1 0 .3 | o 1 0 .84 .97">The Further Mis-Adventures of Cliff Booth</h2>
+      <i class="op-hz" data-fx="sx 0 1 .08 .55 out | o 1 0 .84 .97" aria-hidden="true"></i>
+      <p class="op-tag" data-fx="o 0 1 .34 .44 | o 1 0 .8 .9">Hollywood, 1977.</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="logline">Hollywood, 1977. Cliff Booth no longer doubles for anyone. He tends bar, runs a movie theatre and fixes problems that cannot go to the police. Then the agent of a television star calls.</p>
+    <div class="cols">
+      <p>Quentin Tarantino wrote it as a follow-up to his own <em>Once Upon a Time in Hollywood</em> and chose not to direct it; Brad Pitt took the script to Fincher. It is their fourth film together. It was shot around Los Angeles from July 2025 to 15 January 2026, and photographed by Erik Messerschmidt.</p>
+      <p>It opened only on IMAX screens on 25 November 2026, for two weeks, and reached Netflix on 23 December. Fincher puts its cost at about 120 million dollars; Tarantino had spoken of something near 200. The scene below is drawn from the film's premise and its year, not from its scenes.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Written by</dt><dd data-people>Quentin Tarantino</dd></div>
+      <div><dt>Produced by</dt><dd data-people>Peter Mavromates, Ceán Chaffin, Brad Pitt</dd></div>
+      <div><dt>Starring</dt><dd data-people>Brad Pitt, Elizabeth Debicki, Scott Caan, Yahya Abdul-Mateen II, Carla Gugino, Peter Weller</dd></div>
+      <div><dt>Cinematography</dt><dd data-people>Erik Messerschmidt</dd></div>
+      <div><dt>Music</dt><dd data-people>Trent Reznor, Atticus Ross</dd></div>
+      <div><dt>Editing</dt><dd data-people>Kirk Baxter</dd></div>
+    </dl>
+  </div>
+  <div class="scene sig" data-scene="booth"><div class="stage"></div></div>
+  <div class="wrap body tail">
+    <blockquote class="q"><p data-words>“In all seriousness, I could see this being my last movie.”</p><cite class="mono">Fincher, to Variety, November 2026</cite></blockquote>
+    <ul class="stats">
+      <li><b data-roll>143</b><span>minutes</span></li>
+      <li><b data-roll>2</b><span>weeks on IMAX screens before Netflix</span></li>
+      <li><b data-roll>1977</b><span>the year it is set, eight years after the first film</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ THE COMPANY ============ -->
+<section class="band ink company" id="company" data-sound="hush" data-label="The company">
+  <div class="scene co" data-scene="company" data-rest="1" style="--len:660vh">
+    <div class="stage">
+      <div class="co-head">
+        <div>
+          <p class="kicker mono">Directed by David Fincher, with</p>
+          <h2 class="co-h">The company he keeps</h2>
+        </div>
+        <p class="co-now"><b id="co-year">1992</b><span id="co-film">Alien 3</span><i class="mono"><span id="co-n">0</span> regulars so far</i></p>
+      </div>
+      <p class="co-ghost" id="co-ghost" aria-hidden="true">Alien 3</p>
+      <ol class="crew" id="crew"></ol>
+      <ol class="co-films mono" id="co-films" aria-hidden="true"></ol>
+      <p class="co-note mono">Everyone named on two films or more, counted from the credits on this page. Scroll to run the films; each block is one film.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FILMOGRAPHY ============ -->
+<section class="band paper films" id="films" data-sound="hush" data-label="Filmography">
+  <div class="wrap">
+    <p class="kicker mono">Filmography</p>
+    <h2 class="sect-h" data-words>Thirteen films, end to end</h2>
+    <div class="tbl-wrap"><table class="tbl" id="tbl"><thead><tr><th>No.</th><th>Film</th><th>Year</th><th>Minutes</th><th>Photographed by</th><th>Budget</th><th>Worldwide</th><th>Oscars</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+    <p class="note mono">Budgets and worldwide grosses are Box Office Mojo's figures, rounded, with re-releases included; the budgets of The Game and Mank are Wikipedia's. Mank and The Killer were made for Netflix and had only short cinema runs, so no gross is given, and no budget for The Killer has been published. * The Further Mis-Adventures of Cliff Booth played two weeks on IMAX screens before Netflix: its gross is Box Office Mojo's total on 28 December 2026, its budget is Fincher's own figure, and the nominations for its year had not been announced. Oscars are wins of nominations.</p>
+  </div>
+</section>
+
+<!-- ============ WHAT COMES NEXT ============ -->
+<section class="band ink next" id="next" data-sound="hush" data-label="What comes next">
+  <div class="wrap">
+    <p class="kicker mono">As of December 2026</p>
+    <h2 class="sect-h" data-words>What comes next</h2>
+    <ul class="next-list">
+      <li><b>Nothing announced</b><span>As this page is made, no next film of his has been announced.</span></li>
+      <li><b>An animated film</b><span>In talks only: a stylised animated film, with Brad Pitt giving the voice and the performance capture.</span></li>
+      <li><b>After Netflix</b><span>His exclusive deal runs to 2027. In September 2026 it was reported that he will not renew it.</span></li>
+      <li><b>Mindhunter</b><span>The series is over. In 2025 Holt McCallany spoke of three possible films; none has been announced.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CREDITS ============ -->
+<footer class="band ink credits-page" id="credits" data-sound="hush" data-label="Credits">
+  <div class="wrap">
+    <p class="end-word" data-fx="ls .5em .04em 0 .5 out | o 0 1 0 .3">Cut</p>
+    <div class="end-cols">
+      <div>
+        <p class="kicker mono">About this page</p>
+        <p>An unofficial tribute made by a fan. It is not affiliated with David Fincher or with any studio or distributor of his films. No film stills, posters or music are used: every scene here is drawn by your browser in code, and the sound is made there too. It is a sister page of <a href="https://ibrahimfneich.github.io/nolan-life/">Nolan Life</a> and <a href="https://ibrahimfneich.github.io/villeneuve-life/">Villeneuve Life</a>, and all of them owe their shape to <a href="https://kubrick.life/" target="_blank" rel="noopener">kubrick.life</a>.</p>
+        <p class="kicker mono end-gap">Privacy notice</p>
+        <p>This page keeps nothing on your device and counts no visits. Two companies see your address when you open it: GitHub, which hosts the page, and Google, which serves the two typefaces (Courier Prime and Newsreader, each under the SIL Open Font License).</p>
+        <button class="ver-btn mono" id="ver" type="button">Version</button>
+      </div>
+      <div>
+        <p class="kicker mono">Photographs</p>
+        <p>From Wikimedia Commons, resized, and shown here in black and white: <a href="https://commons.wikimedia.org/wiki/File:TheKillerBFILFF051023_(8_of_22)_(53255176376)_Cropped.jpg" target="_blank" rel="noopener">London, 2023</a> by Raph_PH, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:David_Fincher_2010_New_York_Film_Festival_-_02_(cropped).jpg" target="_blank" rel="noopener">New York, 2010</a> by Raffi Asdourian, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:David_Fincher.jpg" target="_blank" rel="noopener">Paris, 2012</a> by Elen Nivrae, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Gone_Girl_Premiere_at_the_52nd_New_York_Film_Festival_P1070796_(15372823492).jpg" target="_blank" rel="noopener">New York, 2014</a> by aphrodite-in-nyc, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:David_Fincher_2023.jpg" target="_blank" rel="noopener">Paris, 2023</a> by ManoSolo13241324, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The resized copies carry the same licences.</p>
+      </div>
+      <div>
+        <p class="kicker mono">Sources</p>
+        <p>Wikipedia film and biography entries; Box Office Mojo and The Numbers; the Academy Awards database, the Television Academy and the Directors Guild of America; American Cinematographer, Art of the Title, fxguide, befores &amp; afters and No Film School; interviews and profiles in The Hollywood Reporter, The Ringer, Playboy, LA Weekly, Time Out, Film Comment, CineMontage, Little White Lies, MovieMaker, Rolling Stone and Variety; The New York Times and The Guardian as quoted by others; TheWrap, Collider and ScreenRant for 2026. Every quote is Fincher's own, from those interviews. The scene for <em>The Further Mis-Adventures of Cliff Booth</em> shows the film's premise and its year, not its scenes.</p>
+      </div>
+    </div>
+    <p class="mono end-k">Total running time of this tribute: as many takes as you needed.</p>
+  </div>
+</footer>
+
+</main>
+
+<script src="scenes/core.js"></script>
+<script src="scenes/cover.js"></script>
+<script src="scenes/fury.js"></script>
+<script src="scenes/seven.js"></script>
+<script src="scenes/game.js"></script>
+<script src="scenes/soap.js"></script>
+<script src="scenes/room.js"></script>
+<script src="scenes/cipher.js"></script>
+<script src="scenes/clock.js"></script>
+<script src="scenes/network.js"></script>
+<script src="scenes/hedeby.js"></script>
+<script src="scenes/amy.js"></script>
+<script src="scenes/mank.js"></script>
+<script src="scenes/killer.js"></script>
+<script src="scenes/booth.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
