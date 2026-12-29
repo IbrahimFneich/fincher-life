@@ -29,7 +29,7 @@ Then open http://127.0.0.1:8113/.
 | `scenes/core.js` | The scene registry, the drawing kit, and the sound engine |
 | `scenes/cover.js` | The cover: one set-up, counted from take 1 to take 99 |
 | `scenes/<name>.js` | One file per film: its scroll scene and its sound |
-| `assets/` | Five photographs from Wikimedia Commons, credited at the foot of the page |
+| `assets/` | Forty-one photographs from Wikimedia Commons, credited at the foot of the page |
 | `tools/` | Two checks that run the page in a hidden browser |
 
 | Scene file | Film |
@@ -125,7 +125,8 @@ The page shows its version at the foot, with a "what is new" sheet. Every change
   is synthesised there. The scene for *The Further Mis-Adventures of Cliff Booth* shows the film's premise and
   its year, not its scenes. The cipher in the *Zodiac* scene is made up.
 - Photographs: Wikimedia Commons, each credited at the foot of the page with its author, its source and its
-  Creative Commons licence. The copies in `assets/` are resized and carry the same licences as their originals.
+  licence (Creative Commons, or public domain). The copies in `assets/` are resized and carry the same licences as
+  their originals.
 - The typefaces load from Google Fonts: Courier Prime and Newsreader for the page, and twelve for the film
   titles (Anton, Bebas Neue, Big Shoulders, Big Shoulders Stencil, Cinzel, Jost, Josefin Sans, Limelight, Monoton,
   Pacifico, Playfair Display, Raleway), all under the SIL Open Font License. The title faces are fetched with only
