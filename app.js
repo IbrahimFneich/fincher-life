@@ -75,8 +75,9 @@ menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closes
 
 // ---------- version and release notes ----------
 // Every change that ships raises VER and adds its note at the top of NOTES. tools/check.cjs fails when they disagree.
-const VER = '1.2.0';
+const VER = '1.3.0';
 const NOTES = [
+  ['1.3.0', '2026-12-30', ['With a mouse, the arrow is now a dot that inverts whatever is under it, so it shows on every scene. Over a link or a button it swells into a lens. Phones and tablets are unchanged.']],
   ['1.2.0', '2026-12-29', ['Every film now closes on what happened around it: pictures, one story from the making, and its awards.', 'Two new parts about the man: Off the set, and Honours.']],
   ['1.1.0', '2026-12-29', ['Every film now opens with a title of its own: its own typeface and its own way of arriving. Zodiac is decoded from signs, Gone Girl loses its letters, Cliff Booth switches on as a neon sign.', 'The privacy notice names the twelve new typefaces.']],
   ['1.0.1', '2026-12-28', ['The Girl with the Dragon Tattoo: one caption corrected. The girl who vanished is the old man\'s great-niece.']],
